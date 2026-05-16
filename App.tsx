@@ -1,45 +1,50 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+// App.tsx
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import HomeScreen from './pages/HomeScreen';
+import ScannerScreen from './pages/ScannerScreen';
+import StoneDetailScreen from './pages/StoneDetailScreen';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+export type RootStackParamList = {
+  Home: undefined;
+  Scanner: undefined;
+  StoneDetail: { stoneData: any };
+};
 
+const Stack = createStackNavigator<RootStackParamList>();
+
+export default function App() {
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <NavigationContainer>
+      <Stack.Navigator
+        initialRouteName="Home"
+        screenOptions={{ headerShown: false }}
+      >
+        {/* 1. Home — landing page */}
+        <Stack.Screen name="Home" component={HomeScreen} />
+
+        {/* 2. Scanner — QR scan */}
+        <Stack.Screen
+          name="Scanner"
+          component={ScannerScreen}
+          options={{
+            presentation: 'card',
+            gestureEnabled: true,
+          }}
+        />
+
+        {/* 3. StoneDetail — result after scan */}
+        <Stack.Screen
+          name="StoneDetail"
+          component={StoneDetailScreen}
+          options={{
+            presentation: 'modal',
+            gestureEnabled: true,
+          }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
