@@ -14,6 +14,7 @@ import {
   Modal,
   FlatList,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const { width, height } = Dimensions.get('window');
 
@@ -139,61 +140,62 @@ const JewelryDetailScreen: React.FC<Props> = ({ navigation, route }) => {
       : [];
 
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor={DARK} />
+    <SafeAreaView style={styles.container} edges={['top']}>
+      <View style={styles.container}>
+        <StatusBar barStyle="light-content" backgroundColor={DARK} />
 
-      {/* ── Header ── */}
-      <View style={styles.header}>
-        <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
-          <Text style={styles.backIcon}>←</Text>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>JEWELRY DETAILS</Text>
-        <View style={styles.certBadge}>
-          <Text style={styles.certText}>{data?.externalCategory ?? 'JEWELRY'}</Text>
+        {/* ── Header ── */}
+        <View style={styles.header}>
+          <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
+            <Text style={styles.backIcon}>←</Text>
+          </TouchableOpacity>
+          <Text style={styles.headerTitle}>JEWELRY DETAILS</Text>
+          <View style={styles.certBadge}>
+            <Text style={styles.certText}>{data?.externalCategory ?? 'JEWELRY'}</Text>
+          </View>
         </View>
-      </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
 
-        {/* ── Hero Card ── */}
-        <Animated.View style={[styles.heroCard, { opacity: fadeAnim, transform: [{ scale: scaleAnim }] }]}>
-          <View style={styles.imageContainer}>
-            {data?.imageUrl ? (
-              <Image source={{ uri: data.imageUrl }} style={styles.stoneImage} />
-            ) : (
-              <View style={styles.imagePlaceholder}>
-                <Text style={styles.placeholderEmoji}>
-                  {data?.externalCategory === 'RING' ? '💍' : '💎'}
-                </Text>
-              </View>
-            )}
-          </View>
+          {/* ── Hero Card ── */}
+          <Animated.View style={[styles.heroCard, { opacity: fadeAnim, transform: [{ scale: scaleAnim }] }]}>
+            <View style={styles.imageContainer}>
+              {data?.imageUrl ? (
+                <Image source={{ uri: data.imageUrl }} style={styles.stoneImage} />
+              ) : (
+                <View style={styles.imagePlaceholder}>
+                  <Text style={styles.placeholderEmoji}>
+                    {data?.externalCategory === 'RING' ? '💍' : '💎'}
+                  </Text>
+                </View>
+              )}
+            </View>
 
-          <Text style={styles.stoneName}>{data?.styleName || data?.name}</Text>
-          <Text style={styles.stoneId}>SKU: {data?.sku ?? data?.styleCode} · STYLE: {data?.stockId}</Text>
+            <Text style={styles.stoneName}>{data?.styleName || data?.name}</Text>
+            <Text style={styles.stoneId}>SKU: {data?.sku ?? data?.styleCode} · STYLE: {data?.stockId}</Text>
 
-          {/* Quick stats pill */}
-          <View style={styles.statsPill}>
-            <StatPill label="METAL" value={data?.metal ?? '—'} />
-            <View style={styles.pillDivider} />
-            <StatPill label="COLOR" value={data?.metalcolor ?? '—'} />
-            <View style={styles.pillDivider} />
-            <StatPill label="SIZE" value={data?.size && data.size !== '-' ? data.size : '—'} />
-          </View>
-        </Animated.View>
+            {/* Quick stats pill */}
+            <View style={styles.statsPill}>
+              <StatPill label="METAL" value={data?.metal ?? '—'} />
+              <View style={styles.pillDivider} />
+              <StatPill label="COLOR" value={data?.metalcolor ?? '—'} />
+              <View style={styles.pillDivider} />
+              <StatPill label="SIZE" value={data?.size && data.size !== '-' ? data.size : '—'} />
+            </View>
+          </Animated.View>
 
-        {/* ── Metal / Stone Specs ── */}
-        <Animated.View style={[styles.section, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
-          <Text style={styles.sectionTitle}>✦ METAL DETAILS</Text>
-          <View style={styles.fourCGrid}>
-            <GradeCard label="METAL TYPE" value={data?.metalType ?? '—'} sub={data?.quality ?? ''} accent={GOLD} />
-            <GradeCard label="COLOR" value={data?.metalcolor ?? '—'} sub="Metal Color" accent="#C0C0C0" />
-            <GradeCard label="GROSS WT" value={data?.grossWt != null ? `${fmt(data.grossWt)} g` : '—'} sub="Total Weight" accent={GOLD} />
-            <GradeCard label="NET WT" value={data?.netWt != null ? `${fmt(data.netWt)} g` : '—'} sub="Metal Weight" accent="#C0C0C0" />
-          </View>
+          {/* ── Metal / Stone Specs ── */}
+          <Animated.View style={[styles.section, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
+            <Text style={styles.sectionTitle}>✦ METAL DETAILS</Text>
+            <View style={styles.fourCGrid}>
+              <GradeCard label="METAL TYPE" value={data?.metalType ?? '—'} sub={data?.quality ?? ''} accent={GOLD} />
+              <GradeCard label="COLOR" value={data?.metalcolor ?? '—'} sub="Metal Color" accent="#C0C0C0" />
+              <GradeCard label="GROSS WT" value={data?.grossWt != null ? `${fmt(data.grossWt)} g` : '—'} sub="Total Weight" accent={GOLD} />
+              <GradeCard label="NET WT" value={data?.netWt != null ? `${fmt(data.netWt)} g` : '—'} sub="Metal Weight" accent="#C0C0C0" />
+            </View>
 
-          {/* Ring Metal Composition (if multi-metal) */}
-          {/* {data?.ringMetal && data.ringMetal.length > 0 && (
+            {/* Ring Metal Composition (if multi-metal) */}
+            {/* {data?.ringMetal && data.ringMetal.length > 0 && (
             <View style={[styles.detailCard, { marginTop: 10 }]}>
               <Text style={styles.subSectionLabel}>Metal Composition</Text>
               {data.ringMetal.map((m, i) => (
@@ -207,40 +209,40 @@ const JewelryDetailScreen: React.FC<Props> = ({ navigation, route }) => {
               ))}
             </View>
           )} */}
-        </Animated.View>
-        
+          </Animated.View>
 
-        {/* ── Specifications ── */}
-        <Animated.View style={[styles.section, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
-          <Text style={styles.sectionTitle}>✦ SPECIFICATIONS</Text>
-          <View style={styles.detailCard}>
-            <DetailRow icon="🏷️" label="Style Code" value={data?.styleCode ?? '—'} />
-            {/* <DetailRow icon="🏪" label="Branch" value={data?.branch ?? '—'} /> */}
-            <DetailRow icon="📐" label="Quality" value={data?.quality ?? '—'} />
-            {/* <DetailRow icon="✂️" label="Gold Loss" value={data?.goldLoss != null ? `${fmt(data.goldLoss, 2)} g` : '—'} /> */}
-            <DetailRow icon="🔖" label="Tax" value={data?.taxPercentage != null ? `${data.taxPercentage}%` : '—'} />
-            <DetailRow icon="✅" label="Status" value={data?.status === 'A' ? 'Available' : (data?.status ?? '—')} last />
-          </View>
-        </Animated.View>
 
-        {/* ── Diamond Section ── */}
-        <Animated.View style={[styles.section, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
-          <Text style={styles.sectionTitle}>✦ DIAMOND SUMMARY</Text>
-          <View style={styles.detailCard}>
-            <DetailRow icon="💎" label="Total Pieces" value={data?.diamondPcs != null ? `${data.diamondPcs} pcs` : '—'} />
-            <DetailRow icon="⚖️" label="Total Carats" value={data?.diamondCts != null ? `${fmt(data.diamondCts, 5)} ct` : '—'} />
-            {/* <DetailRow icon="💰" label="Diamond Price" value={fmtCurrency(data?.diamondPrice)} /> */}
-            {/* <DetailRow icon="📊" label="Diamond Margin" value={data?.diamondMargin != null ? `${data.diamondMargin}%` : '—'} last={!hasDiamonds} /> */}
-            {hasDiamonds && (
-              <TouchableOpacity style={styles.viewDiamondsBtn} onPress={openDiamondModal}>
-                <Text style={styles.viewDiamondsBtnText}>View Diamond Details  →</Text>
-              </TouchableOpacity>
-            )}
-          </View>
-        </Animated.View>
+          {/* ── Specifications ── */}
+          <Animated.View style={[styles.section, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
+            <Text style={styles.sectionTitle}>✦ SPECIFICATIONS</Text>
+            <View style={styles.detailCard}>
+              <DetailRow icon="🏷️" label="Style Code" value={data?.styleCode ?? '—'} />
+              {/* <DetailRow icon="🏪" label="Branch" value={data?.branch ?? '—'} /> */}
+              <DetailRow icon="📐" label="Quality" value={data?.quality ?? '—'} />
+              {/* <DetailRow icon="✂️" label="Gold Loss" value={data?.goldLoss != null ? `${fmt(data.goldLoss, 2)} g` : '—'} /> */}
+              <DetailRow icon="🔖" label="Tax" value={data?.taxPercentage != null ? `${data.taxPercentage}%` : '—'} />
+              <DetailRow icon="✅" label="Status" value={data?.status === 'A' ? 'Available' : (data?.status ?? '—')} last />
+            </View>
+          </Animated.View>
 
-        {/* ── Price Breakdown ── */}
-        {/* <Animated.View style={[styles.section, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
+          {/* ── Diamond Section ── */}
+          <Animated.View style={[styles.section, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
+            <Text style={styles.sectionTitle}>✦ DIAMOND SUMMARY</Text>
+            <View style={styles.detailCard}>
+              <DetailRow icon="💎" label="Total Pieces" value={data?.diamondPcs != null ? `${data.diamondPcs} pcs` : '—'} />
+              <DetailRow icon="⚖️" label="Total Carats" value={data?.diamondCts != null ? `${fmt(data.diamondCts, 5)} ct` : '—'} />
+              {/* <DetailRow icon="💰" label="Diamond Price" value={fmtCurrency(data?.diamondPrice)} /> */}
+              {/* <DetailRow icon="📊" label="Diamond Margin" value={data?.diamondMargin != null ? `${data.diamondMargin}%` : '—'} last={!hasDiamonds} /> */}
+              {hasDiamonds && (
+                <TouchableOpacity style={styles.viewDiamondsBtn} onPress={openDiamondModal}>
+                  <Text style={styles.viewDiamondsBtnText}>View Diamond Details  →</Text>
+                </TouchableOpacity>
+              )}
+            </View>
+          </Animated.View>
+
+          {/* ── Price Breakdown ── */}
+          {/* <Animated.View style={[styles.section, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
           <Text style={styles.sectionTitle}>✦ PRICE BREAKDOWN</Text>
           <View style={styles.detailCard}>
             <DetailRow icon="🪙" label="Metal Price" value={fmtCurrency(data?.metalPrice)} />
@@ -251,93 +253,94 @@ const JewelryDetailScreen: React.FC<Props> = ({ navigation, route }) => {
           </View>
         </Animated.View> */}
 
-        {/* ── Final Price ── */}
-        {data?.finalPrice != null && (
-          <Animated.View style={[styles.priceCard, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
-            <Text style={styles.priceLabel}>FINAL PRICE</Text>
-            <Text style={styles.priceValue}>{fmtCurrency(data.finalPrice)}</Text>
-            {data.taxPercentage != null && (
-              <Text style={styles.priceSub}>+ {data.taxPercentage}% tax · Price may vary by market conditions</Text>
-            )}
+          {/* ── Final Price ── */}
+          {data?.finalPrice != null && (
+            <Animated.View style={[styles.priceCard, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
+              <Text style={styles.priceLabel}>FINAL PRICE</Text>
+              <Text style={styles.priceValue}>{fmtCurrency(data.finalPrice)}</Text>
+              {data.taxPercentage != null && (
+                <Text style={styles.priceSub}>+ {data.taxPercentage}% tax · Price may vary by market conditions</Text>
+              )}
+            </Animated.View>
+          )}
+
+          {/* ── Scan Again ── */}
+          <Animated.View style={{ opacity: fadeAnim, marginBottom: 32 }}>
+            <TouchableOpacity style={styles.scanAgainBtn} onPress={() => navigation.goBack()}>
+              <Text style={styles.scanAgainText}>↩  Scan Another Item</Text>
+            </TouchableOpacity>
           </Animated.View>
-        )}
+        </ScrollView>
 
-        {/* ── Scan Again ── */}
-        <Animated.View style={{ opacity: fadeAnim, marginBottom: 32 }}>
-          <TouchableOpacity style={styles.scanAgainBtn} onPress={() => navigation.goBack()}>
-            <Text style={styles.scanAgainText}>↩  Scan Another Item</Text>
-          </TouchableOpacity>
-        </Animated.View>
-      </ScrollView>
+        {/* ── Diamond Detail Modal ── */}
+        <Modal transparent visible={diamondModalVisible} animationType="none" onRequestClose={closeDiamondModal}>
+          <TouchableOpacity style={styles.modalOverlay} activeOpacity={1} onPress={closeDiamondModal}>
+            <Animated.View
+              style={[
+                styles.modalSheet,
+                {
+                  opacity: modalAnim,
+                  transform: [
+                    {
+                      translateY: modalAnim.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [300, 0],
+                      }),
+                    },
+                  ],
+                },
+              ]}
+            >
+              <TouchableOpacity activeOpacity={1}>
+                {/* Handle */}
+                <View style={styles.modalHandle} />
 
-      {/* ── Diamond Detail Modal ── */}
-      <Modal transparent visible={diamondModalVisible} animationType="none" onRequestClose={closeDiamondModal}>
-        <TouchableOpacity style={styles.modalOverlay} activeOpacity={1} onPress={closeDiamondModal}>
-          <Animated.View
-            style={[
-              styles.modalSheet,
-              {
-                opacity: modalAnim,
-                transform: [
-                  {
-                    translateY: modalAnim.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [300, 0],
-                    }),
-                  },
-                ],
-              },
-            ]}
-          >
-            <TouchableOpacity activeOpacity={1}>
-              {/* Handle */}
-              <View style={styles.modalHandle} />
-
-              <View style={styles.modalHeader}>
-                <Text style={styles.modalTitle}>💎 Diamond Details</Text>
-                <TouchableOpacity style={styles.modalCloseBtn} onPress={closeDiamondModal}>
-                  <Text style={styles.modalCloseText}>✕</Text>
-                </TouchableOpacity>
-              </View>
-
-              {/* Summary bar */}
-              <View style={styles.modalSummaryBar}>
-                <View style={styles.modalSummaryItem}>
-                  <Text style={styles.modalSummaryValue}>{data?.diamondPcs ?? '—'}</Text>
-                  <Text style={styles.modalSummaryLabel}>PCS</Text>
+                <View style={styles.modalHeader}>
+                  <Text style={styles.modalTitle}>💎 Diamond Details</Text>
+                  <TouchableOpacity style={styles.modalCloseBtn} onPress={closeDiamondModal}>
+                    <Text style={styles.modalCloseText}>✕</Text>
+                  </TouchableOpacity>
                 </View>
-                <View style={styles.modalSummaryDivider} />
-                <View style={styles.modalSummaryItem}>
-                  <Text style={styles.modalSummaryValue}>{data?.diamondCts != null ? fmt(data.diamondCts, 5) : '—'}</Text>
-                  <Text style={styles.modalSummaryLabel}>TOTAL CT</Text>
-                </View>
-                <View style={styles.modalSummaryDivider} />
-                {/* <View style={styles.modalSummaryItem}>
+
+                {/* Summary bar */}
+                <View style={styles.modalSummaryBar}>
+                  <View style={styles.modalSummaryItem}>
+                    <Text style={styles.modalSummaryValue}>{data?.diamondPcs ?? '—'}</Text>
+                    <Text style={styles.modalSummaryLabel}>PCS</Text>
+                  </View>
+                  <View style={styles.modalSummaryDivider} />
+                  <View style={styles.modalSummaryItem}>
+                    <Text style={styles.modalSummaryValue}>{data?.diamondCts != null ? fmt(data.diamondCts, 5) : '—'}</Text>
+                    <Text style={styles.modalSummaryLabel}>TOTAL CT</Text>
+                  </View>
+                  <View style={styles.modalSummaryDivider} />
+                  {/* <View style={styles.modalSummaryItem}>
                   <Text style={styles.modalSummaryValue}>{fmtCurrency(data?.diamondPrice)}</Text>
                   <Text style={styles.modalSummaryLabel}>VALUE</Text>
                 </View> */}
-              </View>
+                </View>
 
-              <FlatList
-                data={diamondRows}
-                keyExtractor={(_, i) => String(i)}
-                scrollEnabled
-                style={{ maxHeight: height * 0.45 }}
-                showsVerticalScrollIndicator={false}
-                renderItem={({ item, index }) => (
-                  <DiamondCard item={item} index={index} />
-                )}
-                ListEmptyComponent={
-                  <Text style={{ color: 'rgba(255,255,255,0.4)', textAlign: 'center', padding: 24 }}>
-                    No diamond detail records found.
-                  </Text>
-                }
-              />
-            </TouchableOpacity>
-          </Animated.View>
-        </TouchableOpacity>
-      </Modal>
-    </View>
+                <FlatList
+                  data={diamondRows}
+                  keyExtractor={(_, i) => String(i)}
+                  scrollEnabled
+                  style={{ maxHeight: height * 0.45 }}
+                  showsVerticalScrollIndicator={false}
+                  renderItem={({ item, index }) => (
+                    <DiamondCard item={item} index={index} />
+                  )}
+                  ListEmptyComponent={
+                    <Text style={{ color: 'rgba(255,255,255,0.4)', textAlign: 'center', padding: 24 }}>
+                      No diamond detail records found.
+                    </Text>
+                  }
+                />
+              </TouchableOpacity>
+            </Animated.View>
+          </TouchableOpacity>
+        </Modal>
+      </View>
+    </SafeAreaView>
   );
 };
 
@@ -379,7 +382,7 @@ const DetailRow = ({
 );
 
 const DiamondCard = ({ item, index }: { item: DiamondDetail; index: number }) => {
-  console.log('item, index',item, index)
+  console.log('item, index', item, index)
   const fields: [string, string][] = [
     ['Shape', item.Shape],
     ['Color', item.Color],
@@ -419,7 +422,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingTop: Platform.OS === 'ios' ? 56 : 16,
+    paddingTop: 16,
     paddingHorizontal: 20,
     paddingBottom: 16,
     backgroundColor: DARK,

@@ -17,6 +17,7 @@ import {
   useCodeScanner,
 } from 'react-native-vision-camera';
 import { fetchStoneById } from '../utils/api';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const { width, height } = Dimensions.get('window');
 const FRAME_SIZE = width * 0.72;
@@ -96,7 +97,7 @@ const ScannerScreen: React.FC<Props> = ({ navigation }) => {
 
       try {
         const stoneData = await fetchStoneById(data);
-        console.log('stoendata',stoneData)
+        console.log('stoendata', stoneData)
         navigation.navigate('StoneDetail', { stoneData });
       } catch (err) {
         Alert.alert(
@@ -138,157 +139,163 @@ const ScannerScreen: React.FC<Props> = ({ navigation }) => {
 
   if (!hasPermission) {
     return (
-      <View style={styles.centeredFallback}>
-        <Text style={styles.fallbackEmoji}>📷</Text>
-        <Text style={styles.fallbackTitle}>Camera Access Required</Text>
-        <Text style={styles.fallbackSub}>
-          Please grant camera permission in your device settings.
-        </Text>
-        <TouchableOpacity
-          style={styles.rescanBtn}
-          onPress={async () => {
-            const status = await Camera.requestCameraPermission();
-            setHasPermission(status === 'granted');
-          }}
-        >
-          <Text style={styles.rescanText}>Grant Permission</Text>
-        </TouchableOpacity>
-      </View>
+      <SafeAreaView style={styles.container} edges={['top']}>
+        <View style={styles.centeredFallback}>
+          <Text style={styles.fallbackEmoji}>📷</Text>
+          <Text style={styles.fallbackTitle}>Camera Access Required</Text>
+          <Text style={styles.fallbackSub}>
+            Please grant camera permission in your device settings.
+          </Text>
+          <TouchableOpacity
+            style={styles.rescanBtn}
+            onPress={async () => {
+              const status = await Camera.requestCameraPermission();
+              setHasPermission(status === 'granted');
+            }}
+          >
+            <Text style={styles.rescanText}>Grant Permission</Text>
+          </TouchableOpacity>
+        </View>
+      </SafeAreaView>
     );
   }
 
   if (!device) {
     return (
-      <View style={styles.centeredFallback}>
-        <Text style={styles.fallbackEmoji}>🚫</Text>
-        <Text style={styles.fallbackTitle}>No Camera Found</Text>
-        <Text style={styles.fallbackSub}>
-          A back camera is required to scan QR codes.
-        </Text>
-      </View>
+      <SafeAreaView style={styles.container} edges={['top']}>
+        <View style={styles.centeredFallback}>
+          <Text style={styles.fallbackEmoji}>🚫</Text>
+          <Text style={styles.fallbackTitle}>No Camera Found</Text>
+          <Text style={styles.fallbackSub}>
+            A back camera is required to scan QR codes.
+          </Text>
+        </View>
+      </SafeAreaView>
     );
   }
 
   // ─── Main UI ──────────────────────────────────────────────────────────────
 
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#000" />
+    <SafeAreaView style={styles.container} edges={['top']}>
+      <View style={styles.container}>
+        <StatusBar barStyle="light-content" backgroundColor="#000" />
 
-      {/* ✅ Vision Camera — torch via torch prop */}
-      <Camera
-        style={StyleSheet.absoluteFill}
-        device={device}
-        isActive={true}
-        codeScanner={isScanning ? codeScanner : undefined}
-        torch={torchOn ? 'on' : 'off'}
-      />
-
-      {/* Dark overlay with scan frame */}
-      <View style={styles.overlay}>
-        <View
-          style={[
-            styles.overlaySection,
-            { height: (height - FRAME_SIZE) / 2 - 60 },
-          ]}
+        {/* ✅ Vision Camera — torch via torch prop */}
+        <Camera
+          style={StyleSheet.absoluteFill}
+          device={device}
+          isActive={true}
+          codeScanner={isScanning ? codeScanner : undefined}
+          torch={torchOn ? 'on' : 'off'}
         />
 
-        <View style={styles.middleRow}>
+        {/* Dark overlay with scan frame */}
+        <View style={styles.overlay}>
           <View
             style={[
-              styles.overlaySide,
-              { width: (width - FRAME_SIZE) / 2 },
+              styles.overlaySection,
+              { height: (height - FRAME_SIZE) / 2 - 60 },
             ]}
           />
 
-          <Animated.View
-            style={[
-              styles.scanFrame,
-              { transform: [{ scale: pulseAnim }] },
-            ]}
-          >
-            {/* Corners */}
-            <View style={[styles.corner, styles.topLeft]} />
-            <View style={[styles.corner, styles.topRight]} />
-            <View style={[styles.corner, styles.bottomLeft]} />
-            <View style={[styles.corner, styles.bottomRight]} />
-
-            {/* Animated scan line */}
-            <Animated.View
+          <View style={styles.middleRow}>
+            <View
               style={[
-                styles.scanLine,
-                { transform: [{ translateY: scanLineAnim }] },
+                styles.overlaySide,
+                { width: (width - FRAME_SIZE) / 2 },
               ]}
             />
 
-            {/* Loading overlay */}
-            {loading && (
-              <View style={styles.loadingFrame}>
-                <Text style={styles.loadingEmoji}>💎</Text>
-                <Text style={styles.loadingText}>Fetching Jewelry...</Text>
-              </View>
-            )}
-          </Animated.View>
+            <Animated.View
+              style={[
+                styles.scanFrame,
+                { transform: [{ scale: pulseAnim }] },
+              ]}
+            >
+              {/* Corners */}
+              <View style={[styles.corner, styles.topLeft]} />
+              <View style={[styles.corner, styles.topRight]} />
+              <View style={[styles.corner, styles.bottomLeft]} />
+              <View style={[styles.corner, styles.bottomRight]} />
 
-          <View
-            style={[
-              styles.overlaySide,
-              { width: (width - FRAME_SIZE) / 2 },
-            ]}
-          />
-        </View>
+              {/* Animated scan line */}
+              <Animated.View
+                style={[
+                  styles.scanLine,
+                  { transform: [{ translateY: scanLineAnim }] },
+                ]}
+              />
 
-        <View style={[styles.overlaySection, { flex: 1 }]} />
-      </View>
+              {/* Loading overlay */}
+              {loading && (
+                <View style={styles.loadingFrame}>
+                  <Text style={styles.loadingEmoji}>💎</Text>
+                  <Text style={styles.loadingText}>Fetching Jewelry...</Text>
+                </View>
+              )}
+            </Animated.View>
 
-      {/* Top Header */}
-      <View style={styles.header}>
-        <TouchableOpacity
-          style={styles.backBtn}
-          onPress={() => navigation.goBack()}
-        >
-          <Text style={styles.backIcon}>←</Text>
-        </TouchableOpacity>
-        <View>
-          <Text style={styles.headerTitle}>SCAN JEWELRY</Text>
-          <Text style={styles.headerSub}>Point camera at QR code</Text>
-        </View>
-        <TouchableOpacity
-          style={styles.torchBtn}
-          onPress={() => setTorchOn((t) => !t)}
-        >
-          <Text style={styles.torchIcon}>{torchOn ? '🔦' : '💡'}</Text>
-        </TouchableOpacity>
-      </View>
-
-      {/* Bottom status bar */}
-      <View style={styles.bottomBar}>
-        {scannedId && !loading ? (
-          <View style={styles.scannedRow}>
-            <Text style={styles.scannedLabel}>Scanned ID:</Text>
-            <Text style={styles.scannedId}>{scannedId}</Text>
+            <View
+              style={[
+                styles.overlaySide,
+                { width: (width - FRAME_SIZE) / 2 },
+              ]}
+            />
           </View>
-        ) : (
-          <Text style={styles.bottomHint}>
-            {loading
-              ? '⏳ Loading jewelry data...'
-              : '🔍 Align QR code within the frame'}
-          </Text>
-        )}
 
-        {!loading && scannedId && (
-          <TouchableOpacity style={styles.rescanBtn} onPress={resetScanner}>
-            <Text style={styles.rescanText}>↺  Scan Again</Text>
-          </TouchableOpacity>
-        )}
+          <View style={[styles.overlaySection, { flex: 1 }]} />
+        </View>
 
-        {!loading && !scannedId && (
-          <TouchableOpacity style={styles.rescanBtn} onPress={resetScanner}>
-            <Text style={styles.rescanText}>Reset Scanner</Text>
+        {/* Top Header */}
+        <View style={styles.header}>
+          <TouchableOpacity
+            style={styles.backBtn}
+            onPress={() => navigation.goBack()}
+          >
+            <Text style={styles.backIcon}>←</Text>
           </TouchableOpacity>
-        )}
+          <View>
+            <Text style={styles.headerTitle}>SCAN JEWELRY</Text>
+            <Text style={styles.headerSub}>Point camera at QR code</Text>
+          </View>
+          <TouchableOpacity
+            style={styles.torchBtn}
+            onPress={() => setTorchOn((t) => !t)}
+          >
+            <Text style={styles.torchIcon}>{torchOn ? '🔦' : '💡'}</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Bottom status bar */}
+        <View style={styles.bottomBar}>
+          {scannedId && !loading ? (
+            <View style={styles.scannedRow}>
+              <Text style={styles.scannedLabel}>Scanned ID:</Text>
+              <Text style={styles.scannedId}>{scannedId}</Text>
+            </View>
+          ) : (
+            <Text style={styles.bottomHint}>
+              {loading
+                ? '⏳ Loading jewelry data...'
+                : '🔍 Align QR code within the frame'}
+            </Text>
+          )}
+
+          {!loading && scannedId && (
+            <TouchableOpacity style={styles.rescanBtn} onPress={resetScanner}>
+              <Text style={styles.rescanText}>↺  Scan Again</Text>
+            </TouchableOpacity>
+          )}
+
+          {!loading && !scannedId && (
+            <TouchableOpacity style={styles.rescanBtn} onPress={resetScanner}>
+              <Text style={styles.rescanText}>Reset Scanner</Text>
+            </TouchableOpacity>
+          )}
+        </View>
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 
