@@ -1,6 +1,6 @@
 // src/services/api.ts
 
-const BASE_URL = 'http://192.168.6.28:5000'; // 🔁 Replace with your API URL
+const BASE_URL = 'https://labonapi.labonjewels.com'; // 🔁 Replace with your API URLqr
 
 export interface StoneData {
   id: string;
@@ -23,8 +23,8 @@ export interface StoneData {
 
 export const fetchStoneById = async (stoneId: string): Promise<StoneData> => {
   try {
-    console.log(`${BASE_URL}/api/items/get/inStackItems/${stoneId}`)
-    const response = await fetch(`${BASE_URL}/api/items/get/inStackItems/${stoneId}`, {
+    console.log(`${BASE_URL}/api/items/datastocks/${stoneId}`)
+    const response = await fetch(`${BASE_URL}/api/items/datastocks/${stoneId}`, {
       method: 'GET',           // Change to 'GET' if your API uses GET
       // headers: {
       //   'Content-Type': 'application/json',

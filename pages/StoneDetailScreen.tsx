@@ -136,7 +136,7 @@ const JewelryDetailScreen: React.FC<Props> = ({ navigation, route }) => {
   const diamondRows: DiamondDetail[] =
     data?.diamondDetails && data.diamondDetails.length > 0
       ? data.diamondDetails
-      : data?.diamonds ?? [];
+      : [];
 
   return (
     <View style={styles.container}>
@@ -208,13 +208,14 @@ const JewelryDetailScreen: React.FC<Props> = ({ navigation, route }) => {
             </View>
           )} */}
         </Animated.View>
+        
 
         {/* ── Specifications ── */}
         <Animated.View style={[styles.section, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
           <Text style={styles.sectionTitle}>✦ SPECIFICATIONS</Text>
           <View style={styles.detailCard}>
             <DetailRow icon="🏷️" label="Style Code" value={data?.styleCode ?? '—'} />
-            <DetailRow icon="🏪" label="Branch" value={data?.branch ?? '—'} />
+            {/* <DetailRow icon="🏪" label="Branch" value={data?.branch ?? '—'} /> */}
             <DetailRow icon="📐" label="Quality" value={data?.quality ?? '—'} />
             {/* <DetailRow icon="✂️" label="Gold Loss" value={data?.goldLoss != null ? `${fmt(data.goldLoss, 2)} g` : '—'} /> */}
             <DetailRow icon="🔖" label="Tax" value={data?.taxPercentage != null ? `${data.taxPercentage}%` : '—'} />
@@ -228,8 +229,8 @@ const JewelryDetailScreen: React.FC<Props> = ({ navigation, route }) => {
           <View style={styles.detailCard}>
             <DetailRow icon="💎" label="Total Pieces" value={data?.diamondPcs != null ? `${data.diamondPcs} pcs` : '—'} />
             <DetailRow icon="⚖️" label="Total Carats" value={data?.diamondCts != null ? `${fmt(data.diamondCts, 5)} ct` : '—'} />
-            <DetailRow icon="💰" label="Diamond Price" value={fmtCurrency(data?.diamondPrice)} />
-            <DetailRow icon="📊" label="Diamond Margin" value={data?.diamondMargin != null ? `${data.diamondMargin}%` : '—'} last={!hasDiamonds} />
+            {/* <DetailRow icon="💰" label="Diamond Price" value={fmtCurrency(data?.diamondPrice)} /> */}
+            {/* <DetailRow icon="📊" label="Diamond Margin" value={data?.diamondMargin != null ? `${data.diamondMargin}%` : '—'} last={!hasDiamonds} /> */}
             {hasDiamonds && (
               <TouchableOpacity style={styles.viewDiamondsBtn} onPress={openDiamondModal}>
                 <Text style={styles.viewDiamondsBtnText}>View Diamond Details  →</Text>
@@ -239,7 +240,7 @@ const JewelryDetailScreen: React.FC<Props> = ({ navigation, route }) => {
         </Animated.View>
 
         {/* ── Price Breakdown ── */}
-        <Animated.View style={[styles.section, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
+        {/* <Animated.View style={[styles.section, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
           <Text style={styles.sectionTitle}>✦ PRICE BREAKDOWN</Text>
           <View style={styles.detailCard}>
             <DetailRow icon="🪙" label="Metal Price" value={fmtCurrency(data?.metalPrice)} />
@@ -248,7 +249,7 @@ const JewelryDetailScreen: React.FC<Props> = ({ navigation, route }) => {
             <DetailRow icon="📋" label="Base Price" value={fmtCurrency(data?.basePrice)} />
             <DetailRow icon="📈" label="Margin Applied" value={data?.marginApplied != null ? `${data.marginApplied}%` : '—'} last />
           </View>
-        </Animated.View>
+        </Animated.View> */}
 
         {/* ── Final Price ── */}
         {data?.finalPrice != null && (
@@ -307,14 +308,14 @@ const JewelryDetailScreen: React.FC<Props> = ({ navigation, route }) => {
                 </View>
                 <View style={styles.modalSummaryDivider} />
                 <View style={styles.modalSummaryItem}>
-                  <Text style={styles.modalSummaryValue}>{data?.diamondCts != null ? fmt(data.diamondCts, 3) : '—'}</Text>
+                  <Text style={styles.modalSummaryValue}>{data?.diamondCts != null ? fmt(data.diamondCts, 5) : '—'}</Text>
                   <Text style={styles.modalSummaryLabel}>TOTAL CT</Text>
                 </View>
                 <View style={styles.modalSummaryDivider} />
-                <View style={styles.modalSummaryItem}>
+                {/* <View style={styles.modalSummaryItem}>
                   <Text style={styles.modalSummaryValue}>{fmtCurrency(data?.diamondPrice)}</Text>
                   <Text style={styles.modalSummaryLabel}>VALUE</Text>
-                </View>
+                </View> */}
               </View>
 
               <FlatList
@@ -378,15 +379,14 @@ const DetailRow = ({
 );
 
 const DiamondCard = ({ item, index }: { item: DiamondDetail; index: number }) => {
+  console.log('item, index',item, index)
   const fields: [string, string][] = [
-    ['Shape', item.shape],
-    ['Color', item.color],
-    ['Clarity', item.clarity],
-    ['Cut', item.cut],
-    ['Carats', item.carats != null ? `${item.carats} ct` : undefined],
-    ['Pieces', item.pcs != null ? `${item.pcs} pcs` : undefined],
-    ['Size', item.size],
-    ['Lab', item.lab],
+    ['Shape', item.Shape],
+    ['Color', item.Color],
+    ['Clarity', item.Clarity],
+    ['Carats', item.Wts != null ? `${item.Wts} ct` : undefined],
+    ['Pieces', item.Pcs != null ? `${item.Pcs} pcs` : undefined],
+    ['Size', item.MM],
   ].filter(([, v]) => v != null) as [string, string][];
 
   return (

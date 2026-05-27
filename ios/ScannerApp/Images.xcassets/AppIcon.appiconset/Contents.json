@@ -10,6 +10,20 @@
     {
       "idiom": "universal",
       "platform": "ios",
+      "scale": "2x",
+      "size": "150x150",
+      "filename": "icon-ios-152x150@2x.png"
+    },
+    {
+      "idiom": "universal",
+      "platform": "ios",
+      "scale": "2x",
+      "size": "167x167",
+      "filename": "icon-ios-167x167@2x.png"
+    },
+    {
+      "idiom": "universal",
+      "platform": "ios",
       "scale": "3x",
       "size": "20x20",
       "filename": "icon-ios-20x20@3x.png"
