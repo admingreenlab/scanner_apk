@@ -1,4 +1,4 @@
-package com.scannerapp
+package com.scannerapp.jewelry
 
 import android.app.Application
 import com.facebook.react.PackageList

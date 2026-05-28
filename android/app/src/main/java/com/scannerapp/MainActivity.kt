@@ -1,4 +1,4 @@
-package com.scannerapp
+package com.scannerapp.jewelry
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
